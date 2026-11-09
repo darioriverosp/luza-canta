@@ -6,6 +6,14 @@ Todas las versiones de **Luza Canta** (antes *Lucesita Canta*). Formato basado e
 
 ---
 
+## [2.7.0] — 2026-12-09 · Motor con GPU y Demucs afinado
+### Mejorado
+- El motor usa ahora una **GPU L4** en Modal y el modelo **`htdemucs_ft`** (Demucs afinado): la pista karaoke
+  sale más limpia y tarda menos de 1 minuto en vez de 2 a 4. Elegido tras comparar htdemucs, htdemucs_ft,
+  Mel-Band RoFormer y RoFormer Karaoke con un audio real del club.
+- Las pistas se entregan en MP3 de 256 kbps (antes 192).
+- `MOTOR_GPU=cpu` en GitHub vuelve al modo sin tarjeta (CPU + `htdemucs`).
+
 ## [2.6.1] — 2026-11-27 · El selector vuelve a abrir los audios en Android
 ### Corregido
 - En Android, al tocar *Toca aquí para elegir la canción* solo salían **Cámara** y **Fotos**: desde la 2.5.6 la

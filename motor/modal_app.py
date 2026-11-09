@@ -14,11 +14,15 @@ import os
 
 import modal
 
-# Sin tarjeta en Modal se usa CPU (2–4 min por canción). Con tarjeta, poner la variable MOTOR_GPU=T4
-# en GitHub (Settings → Secrets and variables → Actions → Variables) para que tarde menos de 1 minuto.
-GPU = os.environ.get("MOTOR_GPU") or None
+# Por defecto el motor usa una tarjeta gráfica L4 (requiere tarjeta de pago registrada en Modal) y el modelo
+# afinado htdemucs_ft: mejor calidad y menos de 1 minuto por canción. Para otra GPU, poner la variable
+# MOTOR_GPU en GitHub (Settings → Secrets and variables → Actions → Variables), por ejemplo T4 o A10G.
+# Con MOTOR_GPU=cpu vuelve a CPU sin tarjeta, con el modelo normal htdemucs (el afinado sería demasiado lento).
+_gpu = (os.environ.get("MOTOR_GPU") or "L4").strip()
+GPU = None if _gpu.lower() == "cpu" else _gpu
 MAX_MINUTOS = 12
-MODELO = "htdemucs"
+MODELO = "htdemucs_ft" if GPU else "htdemucs"
+MP3_KBPS = "256"
 
 app = modal.App("luza-motor")
 
@@ -26,6 +30,8 @@ imagen_ia = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("ffmpeg")
     .pip_install("torch", "numpy", "demucs==4.1.0", "yt-dlp[default]", "deno")
+    # El contenedor debe elegir el mismo modelo que se eligió al publicar
+    .env({"MOTOR_GPU": _gpu})
     # Baja el modelo de IA al construir la imagen, así no se descarga en cada canción
     .run_commands(f"python -c \"from demucs.pretrained import get_model; get_model('{MODELO}')\"")
 )
@@ -250,7 +256,7 @@ def _procesar(origen: dict, trabajo, avisar) -> dict:
 
     avisar("La inteligencia artificial está separando la voz… ✨")
     r = subprocess.run(
-        ["python", "-m", "demucs", "-n", MODELO, "--two-stems=vocals", "--mp3", "--mp3-bitrate", "192",
+        ["python", "-m", "demucs", "-n", MODELO, "--two-stems=vocals", "--mp3", "--mp3-bitrate", MP3_KBPS,
          "-o", str(trabajo / "salida"), str(entrada)],
         capture_output=True, text=True,
     )

@@ -6,6 +6,12 @@ Todas las versiones de **Luza Canta** (antes *Lucesita Canta*). Formato basado e
 
 ---
 
+## [2.6.1] — 2026-11-27 · El selector vuelve a abrir los audios en Android
+### Corregido
+- En Android, al tocar *Toca aquí para elegir la canción* solo salían **Cámara** y **Fotos**: desde la 2.5.6 la
+  lista de formatos incluía `.mpeg`, que Android trata como video. Ahora `.mpeg` (audios de WhatsApp Web) se
+  acepta solo en la computadora, y en el celular el selector vuelve a mostrar los archivos de audio.
+
 ## [2.6.0] — 2026-11-09 · Solo IA
 ### Eliminado
 - **Modo rápido:** la cancelación de fase dejaba restos de voz, perdía la batería, sacaba la pista en mono y no

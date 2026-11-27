@@ -15,7 +15,7 @@ import Base from '../layouts/Base.astro';
         <span class="icono">🎵</span>
         <strong>Toca aquí para elegir la canción</strong>
         <small>MP3, audios de WhatsApp, M4A o WAV</small>
-        <input type="file" id="archivo" accept="audio/*,.mp3,.mpeg,.mpga,.m4a,.wav,.ogg,.opus,.aac,.flac,.weba" />
+        <input type="file" id="archivo" accept="audio/*,.mp3,.mpga,.m4a,.wav,.ogg,.opus,.aac,.flac,.weba" />
       </label>
       <p class="elegido" id="elegido" hidden></p>
       <details class="nota ayuda-wa ayuda-archivo">
@@ -71,6 +71,10 @@ import Base from '../layouts/Base.astro';
     const paso2 = $('paso2');
     const paso3 = $('paso3');
     const archivoInput = $<HTMLInputElement>('archivo');
+    // WhatsApp Web guarda los audios como ".mpeg", que el sistema trata como video (video/mpeg).
+    // En la computadora hace falta aceptarlo; en Android NO: con un tipo de video en la lista, el
+    // selector solo ofrece Cámara y Fotos en vez de los archivos de audio.
+    if (!/Android/i.test(navigator.userAgent)) archivoInput.accept += ',.mpeg';
     const linkInput = $<HTMLInputElement>('link');
     const botonIA = $<HTMLButtonElement>('con-ia');
     const errorBox = $('error');

@@ -125,8 +125,8 @@ Si vuelve a salir *"YouTube no dejó bajar esta canción"*, las cookies venciero
 **Nunca pegues cookies ni llaves en un chat ni en el código.**
 
 ## CPU o GPU
-Desde la 2.7.0 el motor usa **GPU L4** con el modelo afinado **`htdemucs_ft`** (mejor calidad, menos de
-1 minuto por canción) y MP3 de 256 kbps. **Requiere una tarjeta registrada en Modal.** Para cambiarlo:
+Desde la 2.7.0 el motor usa **GPU L4** con el modelo afinado **`htdemucs_ft`** (mejor calidad, unos 20 s por
+minuto de audio) y MP3 de 256 kbps. **Requiere una tarjeta registrada en Modal.** Para cambiarlo:
 GitHub → *Settings → Secrets and variables → Actions → Variables* → `MOTOR_GPU` = `T4`, `A10G`… o `cpu`
 (sin tarjeta; vuelve al modelo normal `htdemucs`, ~2-4 min por canción) → *Run workflow*.
 

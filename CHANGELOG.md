@@ -6,6 +6,12 @@ Todas las versiones de **Luza Canta** (antes *Lucesita Canta*). Formato basado e
 
 ---
 
+## [2.8.1] — 2026-12-09 · Favicon nuevo
+### Cambiado
+- El ícono de la pestaña del navegador (favicon) ahora es el micrófono ámbar sobre el telón, dibujado más
+  simple para que se vea nítido en tamaño pequeño. También hay `favicon.ico` para navegadores viejos y un
+  ícono nuevo para el iPhone.
+
 ## [2.8.0] — 2026-12-09 · Nuevo look: un escenario
 ### Cambiado
 - Diseño nuevo inspirado en un escenario: telón vino, papel blanco y una sola luz de reflector (ámbar) para el
@@ -158,6 +164,7 @@ Todas las versiones de **Luza Canta** (antes *Lucesita Canta*). Formato basado e
 - **PWA** instalable en Android (manifest, service worker, íconos).
 - Motor de IA con **Demucs** (`htdemucs`), FFmpeg y yt-dlp.
 
+[2.8.1]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.8.1
 [2.8.0]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.8.0
 [2.7.0]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.7.0
 [2.6.1]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.6.1

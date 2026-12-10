@@ -1,5 +1,5 @@
 // Service worker de Luza Canta: permite instalarla y abrirla aunque haya mala señal.
-const CACHE = 'luza-v4';
+const CACHE = 'luza-v5';
 const COMPARTIDO = 'luza-compartido';
 const BASICOS = ['/', '/historial', '/manifest.webmanifest', '/icons/icono-192.png', '/icons/icono.svg'];
 

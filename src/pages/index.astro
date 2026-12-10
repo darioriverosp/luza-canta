@@ -6,47 +6,47 @@ import Base from '../layouts/Base.astro';
   <section class="tarjeta paso-1" id="paso1">
     <h2><span class="numero">1</span> Elige tu canción</h2>
     <div class="pestanas" role="tablist">
-      <button class="pestana activa" data-tab="subir" role="tab">📁 Subir MP3</button>
-      <button class="pestana" data-tab="youtube" role="tab">▶️ YouTube</button>
+      <button class="pestana activa" data-tab="subir" role="tab">Del celular</button>
+      <button class="pestana" data-tab="youtube" role="tab">Link de YouTube</button>
     </div>
 
     <div data-panel="subir">
       <label class="soltar" id="soltar">
-        <span class="icono">🎵</span>
-        <strong>Toca aquí para elegir la canción</strong>
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3v10.55A4 4 0 1 0 11 17V7h6V3H9Zm-2 16a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/></svg>
+        <strong>Toca para elegir la canción</strong>
         <small>MP3, audios de WhatsApp, M4A o WAV</small>
         <input type="file" id="archivo" accept="audio/*,.mp3,.mpga,.m4a,.wav,.ogg,.opus,.aac,.flac,.weba" />
       </label>
       <p class="elegido" id="elegido" hidden></p>
       <details class="nota ayuda-wa ayuda-archivo">
-        <summary><b>📂 ¿No aparece tu canción?</b></summary>
-        <p>Si en la ventana que se abre dice <b>“Sin elementos”</b>: toca el menú <b>☰</b> (arriba a la izquierda) → <b>Audio</b> o <b>Descargas</b> → toca la canción. ¡Y vuelve sola aquí!</p>
-        <p>⚠️ No la busques desde el <b>Administrador de archivos</b>: ahí, al tocarla, se pone a sonar en vez de enviarse a Luza.</p>
+        <summary>¿No aparece tu canción?</summary>
+        <p>Si en la ventana que se abre dice <b>“Sin elementos”</b>: toca el menú <b>☰</b> (arriba a la izquierda) → <b>Audio</b> o <b>Descargas</b> → toca la canción. Luza se abre sola con ella.</p>
+        <p>No la busques desde el <b>Administrador de archivos</b>: ahí, al tocarla, se pone a sonar en vez de enviarse a Luza.</p>
       </details>
       <details class="nota ayuda-wa">
-        <summary><b>💬 ¿La canción te llegó por WhatsApp?</b></summary>
-        <p><b>Lo más fácil:</b> en WhatsApp mantén presionado el audio → toca <b>Compartir</b> (↗️) → elige <b>Luza</b>. ¡Se abre aquí solita!</p>
-        <p><b>O búscala aquí:</b> toca “Elegir la canción” → menú ☰ → <b>Audio</b> o <b>Archivos</b> → carpeta <b>WhatsApp Audio</b> o <b>WhatsApp Documents</b>.</p>
+        <summary>¿La canción te llegó por WhatsApp?</summary>
+        <p><b>Lo más fácil:</b> en WhatsApp mantén presionado el audio → toca <b>Compartir</b> → elige <b>Luza</b>. Se abre aquí sola.</p>
+        <p><b>O búscala aquí:</b> toca el recuadro de la canción → menú ☰ → <b>Audio</b> o <b>Archivos</b> → carpeta <b>WhatsApp Audio</b> o <b>WhatsApp Documents</b>.</p>
       </details>
     </div>
 
     <div data-panel="youtube" hidden>
       <input class="campo" id="link" type="url" inputmode="url" placeholder="Pega aquí el link de YouTube" autocomplete="off" />
-      <p class="nota">En YouTube toca <b>Compartir → Copiar enlace</b> y pégalo aquí. Si no funciona, descarga la canción y usa “Subir MP3”.</p>
+      <p class="nota">En YouTube toca <b>Compartir → Copiar enlace</b> y pégalo aquí. Si no funciona, descarga la canción y elígela en “Del celular”.</p>
     </div>
   </section>
 
   <!-- Paso 2 -->
   <section class="tarjeta paso-2 apagada" id="paso2">
-    <h2><span class="numero">2</span> ¡Quitar la voz!</h2>
+    <h2><span class="numero">2</span> Prepara la pista</h2>
     <div class="modos" id="modos">
       <button class="boton boton-grande" id="con-ia">
-        ✨ Quitar la voz con IA
-        <span class="modo-desc">La mejor calidad · tarda 1 a 2 minutos</span>
+        Quitar la voz
+        <span class="modo-desc">Tarda de 1 a 2 minutos</span>
       </button>
     </div>
     <div class="progreso" id="progreso" hidden>
-      <div class="bailando" aria-hidden="true"><span>🎵</span><span>🎤</span><span>🎶</span><span>✨</span></div>
+      <div class="bailando" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
       <div class="barra indeterminada" id="barra"><div></div></div>
       <p class="mensaje" id="mensaje" aria-live="polite">Preparando…</p>
     </div>
@@ -55,11 +55,11 @@ import Base from '../layouts/Base.astro';
 
   <!-- Paso 3 -->
   <section class="tarjeta paso-3" id="paso3" hidden>
-    <h2><span class="numero">3</span> ¡A cantar! 🎉</h2>
+    <h2><span class="numero">3</span> ¡A cantar!</h2>
     <p class="titulo-cancion" id="titulo-cancion"></p>
     <div id="reproductor"></div>
-    <p class="guardada">✅ Guardada en <a href="/historial">Mis canciones</a></p>
-    <button class="boton boton-suave" id="otra">🔄 Limpiar otra canción</button>
+    <p class="guardada">Quedó guardada en <a href="/historial">Mis canciones</a>.</p>
+    <button class="boton boton-suave" id="otra">Preparar otra canción</button>
   </section>
 
   <script>
@@ -135,11 +135,11 @@ import Base from '../layouts/Base.astro';
     }
     function mostrarError(t: string) {
       errorBox.hidden = false;
-      errorBox.textContent = `😕 ${t}`;
+      errorBox.textContent = t;
     }
 
     async function terminar(cancion: { titulo: string; instrumental: Blob; voz: Blob; modo: string }) {
-      progreso('Guardando en Mis canciones… 💾');
+      progreso('Guardando en Mis canciones…');
       await guardar(cancion);
       ocupado(false);
       paso3.hidden = false;
@@ -149,11 +149,11 @@ import Base from '../layouts/Base.astro';
       paso3.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    // ---- Con IA ----
+    // ---- Quitar la voz (motor) ----
     botonIA.addEventListener('click', async () => {
       errorBox.hidden = true;
       if (!motorConfigurado()) {
-        mostrarError('Todavía no está configurado el motor de IA. Toca ⚙️ Ajustes.');
+        mostrarError('Falta la dirección del motor. Ábrela en Ajustes.');
         return;
       }
       ocupado(true);
@@ -164,7 +164,7 @@ import Base from '../layouts/Base.astro';
       } catch (e: any) {
         ocupado(false);
         // "Failed to fetch" / "network error" en inglés = se cortó el internet a medio camino
-        mostrarError(e instanceof TypeError ? 'Se cortó la conexión con el motor. Revisa el internet y toca de nuevo “Quitar la voz con IA”.' : e?.message || 'Algo salió mal.');
+        mostrarError(e instanceof TypeError ? 'Se cortó la conexión con el motor. Revisa el internet y toca de nuevo “Quitar la voz”.' : e?.message || 'Algo salió mal.');
       }
     });
 

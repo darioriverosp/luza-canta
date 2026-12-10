@@ -7,7 +7,7 @@ Se instala en Android como una app (PWA).
 
 👉 **App:** https://luza-canta.netlify.app
 📖 **Cómo funciona todo (arquitectura, IA, costos):** [docs/COMO-FUNCIONA.md](docs/COMO-FUNCIONA.md)
-📝 **Versiones:** [CHANGELOG.md](CHANGELOG.md) · versión actual **2.7.0**
+📝 **Versiones:** [CHANGELOG.md](CHANGELOG.md) · versión actual **2.8.0**
 
 ---
 

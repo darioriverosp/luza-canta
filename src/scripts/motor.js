@@ -85,7 +85,7 @@ async function bajarPista(base, id, cual) {
       return await (await pedir(base, `/pista/${encodeURIComponent(id)}/${cual}`)).blob();
     } catch (e) {
       if (e?.esConexion === undefined && !(e instanceof TypeError)) throw e; // el motor contestó con un aviso
-      if (intento >= 4) throw new Error('Se cortó el internet mientras bajaban las pistas. Revisa la señal y toca de nuevo “Quitar la voz con IA”.');
+      if (intento >= 4) throw new Error('Se cortó el internet mientras bajaban las pistas. Revisa la señal y toca de nuevo “Quitar la voz”.');
       await esperar(3000 * intento);
     }
   }
@@ -97,7 +97,7 @@ async function bajarPista(base, id, cual) {
  * Devuelve { titulo, instrumental: Blob, voz: Blob }
  */
 export async function separarConIA(entrada, aviso) {
-  aviso('Enviando la canción… 📤');
+  aviso('Enviando la canción…');
   let elegido;
   if (entrada.archivo) {
     const datos = new FormData();
@@ -131,11 +131,11 @@ export async function separarConIA(entrada, aviso) {
     if (estado.error) throw new Error(estado.error);
     if (estado.listo) break;
     const seg = Math.round((Date.now() - inicio) / 1000);
-    aviso(`${estado.mensaje || 'Trabajando…'}  ·  ${seg} s`);
+    aviso(`${estado.mensaje || 'Trabajando…'} (${seg} s)`);
     if (Date.now() - inicio > 15 * 60 * 1000) throw new Error('El motor está tardando demasiado. Intenta de nuevo más tarde.');
   }
 
-  aviso('Bajando las pistas al celular… 📲');
+  aviso('Bajando las pistas al celular…');
   const [inst, voz] = await Promise.all([
     bajarPista(base, id, 'instrumental'),
     bajarPista(base, id, 'voz'),

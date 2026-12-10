@@ -1,30 +1,20 @@
 ---
 // Fuentes servidas desde el propio sitio (sin esperar a Google Fonts); solo el alfabeto latino
-import '@fontsource/baloo-2/latin-700.css';
-import '@fontsource/baloo-2/latin-800.css';
-import '@fontsource/nunito/latin-600.css';
-import '@fontsource/nunito/latin-700.css';
-import '@fontsource/nunito/latin-800.css';
-import nunito700 from '@fontsource/nunito/files/nunito-latin-700-normal.woff2?url';
-import baloo800 from '@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2?url';
+import '@fontsource/bricolage-grotesque/latin-700.css';
+import '@fontsource/bricolage-grotesque/latin-800.css';
+import '@fontsource/atkinson-hyperlegible/latin-400.css';
+import '@fontsource/atkinson-hyperlegible/latin-700.css';
+import textoUrl from '@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2?url';
+import tituloUrl from '@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2?url';
 import '../styles/global.css';
+import { version } from '../../package.json';
 
 interface Props {
   titulo?: string;
-  pagina: 'cantar' | 'historial';
+  pagina: 'cantar' | 'historial' | 'novedades';
 }
 const { titulo = 'Luza Canta', pagina } = Astro.props;
 
-// Lucecitas del fondo (posiciones fijas para que no cambien en cada visita)
-const colores = ['#ffc93c', '#ff3d8b', '#2ec5ff', '#2ee6a8', '#ffffff', '#c13cff'];
-const luces = Array.from({ length: 34 }, (_, i) => ({
-  x: (i * 37) % 100,
-  y: (i * 53 + 11) % 100,
-  t: 3 + ((i * 7) % 6),
-  d: 3 + ((i * 3) % 5),
-  r: (i * 0.37) % 4,
-  c: colores[i % colores.length],
-}));
 ---
 <!doctype html>
 <html lang="es">
@@ -33,55 +23,55 @@ const luces = Array.from({ length: 34 }, (_, i) => ({
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{titulo}</title>
     <meta name="description" content="Quita la voz a tus canciones y canta karaoke con tu club." />
-    <meta name="theme-color" content="#5a1fd1" />
+    <meta name="theme-color" content="#4a1424" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/icons/icono.svg" />
     <link rel="apple-touch-icon" href="/icons/icono-192.png" />
-    <link rel="preload" href={nunito700} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={baloo800} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textoUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={tituloUrl} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <div class="fondo" aria-hidden="true">
-      {luces.map((l) => (
-        <span class="luz" style={`left:${l.x}%;top:${l.y}%;--t:${l.t}px;--d:${l.d}s;--r:${l.r}s;--c:${l.c}`} />
-      ))}
-    </div>
+    <div class="fondo" aria-hidden="true"></div>
 
     <main class="contenedor">
       <header class="cabecera">
-        <h1 class="logo">✨ Luza <span class="brillo">Canta</span></h1>
-        <p class="lema">Quita la voz a tus canciones y ¡a cantar! 🎤</p>
+        <h1 class="logo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4Zm-7 9a1 1 0 0 1 1 1 6 6 0 0 0 12 0 1 1 0 1 1 2 0 8 8 0 0 1-7 7.94V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-1.06A8 8 0 0 1 4 12a1 1 0 0 1 1-1Z"/></svg>
+          Luza <span class="apellido">canta</span>
+        </h1>
+        <p class="lema">Quítale la voz a cualquier canción y cántala tú.</p>
         <div class="instalar" id="instalar" hidden>
-          <p>📲 Instala Luza Canta en tu celular</p>
+          <p>Instala Luza en tu celular para abrirla como una app.</p>
           <button class="boton boton-sol" id="boton-instalar">Instalar</button>
         </div>
       </header>
       <slot />
       <section class="compartir">
-        <p><b>💌 ¿Te gusta Luza Canta?</b><br />Pásasela a tus amigos para que canten contigo</p>
-        <button class="boton boton-sol" id="boton-compartir" hidden>📤 Compartir Luza Canta</button>
+        <p>¿Alguien más del club quiere ensayar? Pásale Luza.</p>
+        <button class="boton" id="boton-compartir" hidden>Compartir Luza</button>
         <div class="fila-botones" id="compartir-otros">
-          <a class="boton boton-menta" id="compartir-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
-          <button class="boton boton-suave" id="copiar-enlace">🔗 Copiar enlace</button>
+          <a class="boton" id="compartir-wa" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="boton" id="copiar-enlace">Copiar enlace</button>
         </div>
         <p class="enlace" id="enlace-app" hidden></p>
       </section>
       <footer class="pie">
+        <a class="version" href="/novedades">Versión {version}: ver las novedades</a>
         © 2026 Hecho con código y 💙 por{" "}
         <a href="https://darioriverosp.netlify.app/" target="_blank" rel="noopener">Gonzalo Dario Riveros Plaza</a>
       </footer>
     </main>
 
     <nav class="menu" aria-label="Menú">
-      <a href="/" class={pagina === 'cantar' ? 'actual' : ''}><span class="ic">🎤</span>Cantar</a>
-      <a href="/historial" class={pagina === 'historial' ? 'actual' : ''}><span class="ic">📚</span>Mis canciones</a>
-      <button type="button" id="abrir-ajustes"><span class="ic">⚙️</span>Ajustes</button>
+      <a href="/" class={pagina === 'cantar' ? 'actual' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4Zm-7 9a1 1 0 0 1 1 1 6 6 0 0 0 12 0 1 1 0 1 1 2 0 8 8 0 0 1-7 7.94V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-1.06A8 8 0 0 1 4 12a1 1 0 0 1 1-1Z"/></svg>Cantar</a>
+      <a href="/historial" class={pagina === 'historial' ? 'actual' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3v10.55A4 4 0 1 0 11 17V7h6V3H9Zm-2 16a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/></svg>Mis canciones</a>
+      <button type="button" id="abrir-ajustes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>Ajustes</button>
     </nav>
 
     <dialog id="ajustes">
       <form method="dialog">
-        <h2>⚙️ Ajustes</h2>
-        <p class="nota">Aquí va el nombre del motor de inteligencia artificial (la dirección del motor en Modal). Normalmente ya viene puesto; solo cámbialo si te lo piden.</p>
+        <h2>Ajustes</h2>
+        <p class="nota">Dirección del motor que quita la voz. Ya viene puesta: cámbiala solo si te lo piden.</p>
         <label for="campo-motor">Motor</label>
         <input id="campo-motor" class="campo" placeholder="https://usuario--luza-motor.modal.run" autocomplete="off" autocapitalize="off" spellcheck="false" />
         <div class="fila-botones">
@@ -127,7 +117,7 @@ const luces = Array.from({ length: 34 }, (_, i) => ({
 
       // Compartir la app: en el celular abre el menú de compartir; si no se puede, WhatsApp o copiar el enlace
       const enlace = location.origin + '/';
-      const mensaje = '🎤 ¡Mira Luza Canta! Le quita la voz a tus canciones para cantar karaoke:';
+      const mensaje = 'Mira Luza: le quita la voz a cualquier canción para ensayar karaoke.';
       const botonCompartir = document.getElementById('boton-compartir')!;
       const botonCopiar = document.getElementById('copiar-enlace')!;
       (document.getElementById('compartir-wa') as HTMLAnchorElement).href =
@@ -142,15 +132,15 @@ const luces = Array.from({ length: 34 }, (_, i) => ({
       botonCopiar.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(enlace);
-          botonCopiar.textContent = '✅ ¡Copiado!';
+          botonCopiar.textContent = 'Enlace copiado';
         } catch {
           // Sin permiso para copiar: se muestra el enlace para copiarlo a mano
           const texto = document.getElementById('enlace-app')!;
           texto.textContent = enlace;
           texto.hidden = false;
-          botonCopiar.textContent = '👇 Cópialo aquí';
+          botonCopiar.textContent = 'Cópialo de aquí abajo';
         }
-        setTimeout(() => (botonCopiar.textContent = '🔗 Copiar enlace'), 2500);
+        setTimeout(() => (botonCopiar.textContent = 'Copiar enlace'), 2500);
       });
 
       if ('serviceWorker' in navigator && import.meta.env.PROD) {

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+// El mismo CHANGELOG.md del repositorio: cada versión nueva aparece aquí sola.
+import { Content } from '../../CHANGELOG.md';
+import { version } from '../../package.json';
+---
+<Base titulo="Novedades · Luza Canta" pagina="novedades">
+  <section class="tarjeta">
+    <h2>Novedades</h2>
+    <p class="nota" style="margin-top:-6px">Estás usando la versión {version}. Abajo, lo que cambió en cada versión, de la más nueva a la más vieja.</p>
+  </section>
+  <section class="tarjeta novedades">
+    <Content />
+  </section>
+</Base>

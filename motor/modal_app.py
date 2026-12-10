@@ -172,7 +172,7 @@ def _procesar(origen: dict, trabajo, avisar) -> dict:
     original = None
     fallos = []
     if origen.get("link") and _clave_rapidapi():
-        avisar("Bajando la canción de YouTube… ▶️")
+        avisar("Bajando la canción de YouTube…")
         try:
             original, titulo = _bajar_con_rapidapi(origen["link"], trabajo)
         except ErrorAmable:
@@ -182,12 +182,12 @@ def _procesar(origen: dict, trabajo, avisar) -> dict:
             fallos.append(f"[rapidapi] {str(e)[:200]}")
 
     if origen.get("link") and original is None:
-        avisar("Preparando la descarga de YouTube… ▶️")
+        avisar("Preparando la descarga de YouTube…")
         _actualizar_ytdlp()
         import yt_dlp
 
         print(f"yt-dlp {yt_dlp.version.__version__}", flush=True)
-        avisar("Bajando la canción de YouTube… ▶️")
+        avisar("Bajando la canción de YouTube…")
         opciones = {
             "format": "bestaudio/best",
             "outtmpl": str(trabajo / "descarga.%(ext)s"),
@@ -244,7 +244,7 @@ def _procesar(origen: dict, trabajo, avisar) -> dict:
     if duracion > MAX_MINUTOS * 60:
         raise ErrorAmable(f"La canción dura más de {MAX_MINUTOS} minutos. Elige una más corta.")
 
-    avisar("Preparando la canción… 🎼")
+    avisar("Preparando la canción…")
     entrada = trabajo / "cancion.wav"
     conversion = subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-i", str(original), "-ac", "2", "-ar", "44100", str(entrada)],
@@ -254,7 +254,7 @@ def _procesar(origen: dict, trabajo, avisar) -> dict:
         print(conversion.stderr[-3000:], flush=True)
         raise ErrorAmable("No pude leer ese archivo. ¿Seguro que es una canción (MP3, M4A, WAV)?")
 
-    avisar("La inteligencia artificial está separando la voz… ✨")
+    avisar("Separando tu voz de la música…")
     r = subprocess.run(
         ["python", "-m", "demucs", "-n", MODELO, "--two-stems=vocals", "--mp3", "--mp3-bitrate", MP3_KBPS,
          "-o", str(trabajo / "salida"), str(entrada)],
@@ -265,7 +265,7 @@ def _procesar(origen: dict, trabajo, avisar) -> dict:
         raise ErrorAmable("La IA no pudo procesar esta canción. Intenta con otro archivo.")
 
     carpeta = trabajo / "salida" / MODELO / "cancion"
-    avisar("¡Listo! 🎉")
+    avisar("¡Lista!")
     return {
         "titulo": re.sub(r"\s+", " ", titulo).strip()[:120],
         "instrumental": (carpeta / "no_vocals.mp3").read_bytes(),
@@ -332,7 +332,7 @@ def web():
             print(f"estado {id_}: {e!r}", flush=True)
             return {"listo": False, "error": "Algo salió mal con el motor. Intenta de nuevo."}
         if r is None:
-            return {"listo": False, "mensaje": progreso.get(id_, "Despertando la inteligencia artificial o esperando turno… ⏳ (puede tardar 1 o 2 minutos)")}
+            return {"listo": False, "mensaje": progreso.get(id_, "Encendiendo el motor o esperando turno… (puede tardar 1 o 2 minutos)")}
         return {"listo": True, "titulo": r["titulo"]}
 
     @api.get("/pista/{id_}/{cual}")

@@ -7,8 +7,8 @@ for (const t of [192, 512]) {
 }
 // Versión "maskable": el dibujo un poco más pequeño para que Android lo recorte en círculo sin cortarlo
 const interior = await sharp(svg).resize(410, 410).png().toBuffer();
-await sharp({ create: { width: 512, height: 512, channels: 4, background: '#8a2bea' } })
+await sharp({ create: { width: 512, height: 512, channels: 4, background: '#4a1424' } })
   .composite([{ input: interior, gravity: 'center' }])
   .png()
   .toFile('public/icons/icono-maskable-512.png');
-console.log('Íconos listos ✨');
+console.log('Íconos listos');

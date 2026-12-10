@@ -6,6 +6,19 @@ Todas las versiones de **Luza Canta** (antes *Lucesita Canta*). Formato basado e
 
 ---
 
+## [2.8.0] — 2026-12-09 · Nuevo look: un escenario
+### Cambiado
+- Diseño nuevo inspirado en un escenario: telón vino, papel blanco y una sola luz de reflector (ámbar) para el
+  botón principal. Se fueron el degradado morado, las estrellitas que titilaban y casi todos los emojis.
+- Letras nuevas: *Bricolage Grotesque* en los títulos y *Atkinson Hyperlegible*, hecha para leerse fácil, en
+  el texto.
+- Textos más claros y sin "IA": el botón ahora dice **Quitar la voz**, el motor avisa *"Separando tu voz de la
+  música…"*, y las pestañas son *Del celular* y *Link de YouTube*.
+- Ícono nuevo de la app: un micrófono ámbar sobre el telón.
+- *Mis canciones* explica que las canciones se guardan solo en ese aparato.
+### Agregado
+- Página **Novedades** (enlace con la versión en el pie de la app) con este historial de cambios.
+
 ## [2.7.0] — 2026-12-09 · Motor con GPU y Demucs afinado
 ### Mejorado
 - El motor usa ahora una **GPU L4** en Modal y el modelo **`htdemucs_ft`** (Demucs afinado): la pista karaoke
@@ -145,6 +158,19 @@ Todas las versiones de **Luza Canta** (antes *Lucesita Canta*). Formato basado e
 - **PWA** instalable en Android (manifest, service worker, íconos).
 - Motor de IA con **Demucs** (`htdemucs`), FFmpeg y yt-dlp.
 
+[2.8.0]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.8.0
+[2.7.0]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.7.0
+[2.6.1]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.6.1
+[2.6.0]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.6.0
+[2.5.6]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.5.6
+[2.5.5]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.5.5
+[2.5.4]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.5.4
+[2.5.3]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.5.3
+[2.5.2]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.5.2
+[2.5.1]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.5.1
+[2.5.0]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.5.0
+[2.4.1]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.4.1
+[2.4.0]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.4.0
 [2.3.0]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.3.0
 [2.2.0]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.2.0
 [2.1.0]: https://github.com/darioriverosp/luza-canta/releases/tag/v2.1.0

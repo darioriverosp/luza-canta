@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 ---
 <Base titulo="Mis canciones · Luza Canta" pagina="historial">
   <section class="tarjeta">
-    <h2>📚 Mis canciones</h2>
-    <p class="nota" style="margin-top:-6px">Las canciones que ya limpiaste quedan guardadas en este celular.</p>
-    <input id="buscar" class="campo buscador" type="search" placeholder="🔎 Buscar canción por nombre…" autocomplete="off" hidden />
+    <h2>Mis canciones</h2>
+    <p class="nota" style="margin-top:-6px">Se guardan solo en este celular (o en esta computadora). En otro aparato no aparecen.</p>
+    <input id="buscar" class="campo buscador" type="search" placeholder="Buscar por nombre…" autocomplete="off" hidden />
     <div id="lista"></div>
   </section>
 
@@ -37,25 +37,23 @@ import Base from '../layouts/Base.astro';
       if (!canciones.length) {
         lista.innerHTML = `
           <div class="vacio">
-            <span class="icono">🎤</span>
-            <p><b>Aún no hay canciones.</b><br/>Limpia tu primera canción y aparecerá aquí.</p>
-            <a class="boton" href="/" style="display:grid;place-items:center;text-decoration:none">✨ Limpiar una canción</a>
+            <p>Todavía no tienes canciones. Prepara la primera y aparecerá aquí.</p>
+            <a class="boton" href="/">Elegir una canción</a>
           </div>`;
         return;
       }
-      lista.innerHTML = '<p class="vacio" id="sin-resultados" hidden>No encontré esa canción 🤔</p>';
+      lista.innerHTML = '<p class="vacio" id="sin-resultados" hidden>Ninguna canción tiene ese nombre.</p>';
       for (const c of canciones) {
         const art = document.createElement('article');
         art.className = 'cancion';
         art.dataset.titulo = c.titulo;
         art.innerHTML = `
           <div class="cancion-cabeza">
-            <span class="disco">${c.modo === 'ia' ? '💿' : '⚡'}</span>
-            <div><h3></h3><small>${fecha(c.fecha)} · ${c.modo === 'ia' ? 'Con IA' : 'Modo rápido'}</small></div>
+            <div><h3></h3><small>Preparada el ${fecha(c.fecha)}</small></div>
           </div>
           <div class="cancion-acciones">
-            <button class="boton boton-cielo abrir">▶️ Escuchar y cantar</button>
-            <button class="boton boton-suave borrar" aria-label="Borrar">🗑️</button>
+            <button class="boton abrir">Escuchar y cantar</button>
+            <button class="boton boton-suave borrar" aria-label="Borrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 12H7L6 9Zm4 2v8h2v-8h-2Zm4 0v8h2v-8h-2Z"/></svg></button>
           </div>
           <div class="reproductor" hidden></div>`;
         art.querySelector('h3')!.textContent = c.titulo;
@@ -65,14 +63,16 @@ import Base from '../layouts/Base.astro';
           if (!zona.hidden) {
             abierto?.detener();
             zona.hidden = true;
-            abrir.textContent = '▶️ Escuchar y cantar';
+            abrir.textContent = 'Escuchar y cantar';
+            abrir.classList.remove('boton-suave');
             return;
           }
           abierto?.detener();
           lista.querySelectorAll<HTMLElement>('.reproductor').forEach((z) => (z.hidden = true));
-          lista.querySelectorAll<HTMLButtonElement>('.abrir').forEach((b) => (b.textContent = '▶️ Escuchar y cantar'));
+          lista.querySelectorAll<HTMLButtonElement>('.abrir').forEach((b) => { b.textContent = 'Escuchar y cantar'; b.classList.remove('boton-suave'); });
           zona.hidden = false;
-          abrir.textContent = '🔽 Cerrar';
+          abrir.textContent = 'Cerrar';
+          abrir.classList.add('boton-suave');
           abierto = montarReproductor(zona, c);
         });
         art.querySelector('.borrar')!.addEventListener('click', async () => {

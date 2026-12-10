@@ -7,8 +7,8 @@ const ICONO_WA = '<svg class="icono-wa" viewBox="0 0 24 24" aria-hidden="true"><
 const NOMBRE_TONO = (n) => (n === 0 ? 'Original' : n > 0 ? `+${n}` : `${n}`);
 const NIVELES_GUIA = [
   { valor: 0, texto: 'Sin voz' },
-  { valor: 0.2, texto: 'Bajita · 20%' },
-  { valor: 0.35, texto: 'Media · 35%' },
+  { valor: 0.2, texto: 'Bajita' },
+  { valor: 0.35, texto: 'Media' },
 ];
 
 /** Suma la pista sin voz con la voz original a un volumen bajo (la "voz guía"). */
@@ -30,12 +30,12 @@ function mezclar(instrumental, voz, volumen) {
 export function montarReproductor(contenedor, cancion) {
   contenedor.innerHTML = `
     <div class="pistas" role="tablist">
-      <button class="pista activa" data-pista="instrumental" role="tab">🎹 Pista karaoke</button>
-      <button class="pista" data-pista="voz" role="tab">🎤 Solo voz</button>
+      <button class="pista activa" data-pista="instrumental" role="tab">Karaoke</button>
+      <button class="pista" data-pista="voz" role="tab">Solo la voz</button>
     </div>
     <audio class="audio" controls preload="auto"></audio>
     <div class="guia">
-      <p class="tono-titulo">🎧 Voz guía para ensayar</p>
+      <p class="tono-titulo">Voz guía para ensayar</p>
       <div class="guia-opciones">
         ${NIVELES_GUIA.map((n, i) => `<button class="guia-opcion${i === 0 ? ' activa' : ''}" data-guia="${n.valor}">${n.texto}</button>`).join('')}
       </div>
@@ -44,21 +44,21 @@ export function montarReproductor(contenedor, cancion) {
     <div class="tono">
       <p class="tono-titulo">Tono de la canción</p>
       <div class="tono-fila">
-        <button class="redondo baja" aria-label="Bajar tono">➖</button>
+        <button class="redondo baja" aria-label="Bajar tono">−</button>
         <div class="tono-valor"><strong>Original</strong><small>semitonos</small></div>
-        <button class="redondo sube" aria-label="Subir tono">➕</button>
+        <button class="redondo sube" aria-label="Subir tono">+</button>
       </div>
-      <p class="tono-ayuda">¿Muy alta? Bájale ➖ · ¿Muy baja? Súbele ➕</p>
+      <p class="tono-ayuda">¿Te queda muy alta? Bájale. ¿Muy baja? Súbele.</p>
     </div>
     <p class="estado-tono" hidden></p>
     <div class="descargas">
-      <p class="grupo-titulo">🎹 Pista karaoke</p>
+      <p class="grupo-titulo">Pista karaoke</p>
       <button class="boton boton-whatsapp enviar-pista">${ICONO_WA} Enviar por WhatsApp</button>
-      <button class="boton boton-sol descargar-pista">⬇️ Guardar en el celular</button>
-      <p class="grupo-titulo">🎤 Solo voz</p>
+      <button class="boton boton-sol descargar-pista">Guardar en el celular</button>
+      <p class="grupo-titulo">Solo la voz</p>
       <div class="fila-botones">
         <button class="boton boton-whatsapp boton-chico enviar-voz">${ICONO_WA} WhatsApp</button>
-        <button class="boton boton-cielo boton-chico descargar-voz">⬇️ Guardar</button>
+        <button class="boton boton-cielo boton-chico descargar-voz">Guardar</button>
       </div>
     </div>
   `;
@@ -136,7 +136,7 @@ export function montarReproductor(contenedor, cancion) {
       cargarEnAudio(aWav(nuevo));
       mostrarEstado('');
     } catch {
-      if (mio === turno) mostrarEstado('😕 No se pudo preparar la pista. Intenta de nuevo.');
+      if (mio === turno) mostrarEstado('No se pudo preparar la pista. Toca otra vez.');
     }
   }
 
@@ -176,8 +176,8 @@ export function montarReproductor(contenedor, cancion) {
     const k = clave(cual);
     const buffer = actual?.clave === k
       ? actual.buffer
-      : await procesar(cual, (p) => (boton.textContent = `🎛️ Tono… ${Math.round(p * 100)}%`));
-    const mp3 = await aMp3(buffer, { alAvanzar: (p) => (boton.textContent = `💾 Preparando… ${Math.round(p * 100)}%`) });
+      : await procesar(cual, (p) => (boton.textContent = `Cambiando el tono… ${Math.round(p * 100)}%`));
+    const mp3 = await aMp3(buffer, { alAvanzar: (p) => (boton.textContent = `Preparando… ${Math.round(p * 100)}%`) });
     let sufijo = cual === 'voz' ? 'voz' : 'karaoke';
     if (cual === 'instrumental' && guia) sufijo += `-vozguia${Math.round(guia * 100)}`;
     if (semitonos) sufijo += `-tono${NOMBRE_TONO(semitonos)}`;
@@ -190,7 +190,7 @@ export function montarReproductor(contenedor, cancion) {
     try {
       await tarea();
     } catch {
-      alert('😕 No se pudo preparar la canción. Intenta de nuevo.');
+      alert('No se pudo preparar la canción. Toca otra vez.');
     } finally {
       boton.disabled = false;
       boton.innerHTML = html;
@@ -210,7 +210,7 @@ export function montarReproductor(contenedor, cancion) {
 
   async function compartir(archivo, cual) {
     const tipo = cual === 'voz' ? 'solo voz' : guia ? 'pista karaoke con voz guía' : 'pista karaoke';
-    const datos = { files: [archivo], title: cancion.titulo, text: `🎤 ${cancion.titulo} (${tipo}) · Luza Canta ✨` };
+    const datos = { files: [archivo], title: cancion.titulo, text: `${cancion.titulo} (${tipo}), preparada con Luza` };
     if (!navigator.canShare?.(datos)) {
       descargar(archivo, archivo.name);
       alert('Este navegador no deja compartir directo. La canción se guardó en Descargas: envíala desde WhatsApp con el clip 📎 → Documento o Audio.');
@@ -251,7 +251,7 @@ export function montarReproductor(contenedor, cancion) {
     if (!enviado) {
       listos[cual] = { clave: k, archivo };
       boton.dataset.html = html;
-      boton.innerHTML = `${ICONO_WA} ✅ Lista · toca para enviar`;
+      boton.innerHTML = `${ICONO_WA} Lista: toca para enviar`;
     }
   }
 
